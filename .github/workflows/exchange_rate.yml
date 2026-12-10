@@ -1,0 +1,28 @@
+name: USD KRW Exchange Rate Tracker
+
+on:
+  schedule:
+    - cron: '0 23 * * 0-4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exchange-rate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch USD KRW exchange rate
+        run: python exchange_rate.py
+
+      - name: Show exchange rate result
+        run: cat exchange_rate.json
