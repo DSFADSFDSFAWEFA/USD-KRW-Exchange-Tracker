@@ -2,7 +2,7 @@ name: USD KRW Exchange Rate Tracker
 
 on:
   schedule:
-    - cron: '0 23 * * 0-4'
+    - cron: '30 0 * * 1-5'
 
   workflow_dispatch:
 
